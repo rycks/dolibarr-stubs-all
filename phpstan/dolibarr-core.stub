@@ -359,4 +359,15 @@ abstract class DolibarrModules
 	 * @var array<int|string, string|array<int, string>>
 	 */
 	public $conflictwith;
+
+	/**
+	 * Dolibarr 24 documents "hooks" as array{data?:string[],entity?:string}|string[],
+	 * a union PHPStan 2.2 collapses to array<string>: the "data" form, the only
+	 * one able to carry "entity", is then reported although the core stores it
+	 * as is (insert_module_parts() json_encodes the list). list<string> keeps the
+	 * two forms apart.
+	 *
+	 * @var array{triggers?:int<0,1>,login?:int<0,1>,substitutions?:int<0,1>,menus?:int<0,1>,theme?:int<0,1>,tpl?:int<0,1>,barcode?:int<0,1>,models?:int<0,1>,printing?:int<0,1>,css?:string[],js?:string[],hooks?:array{data?:list<string>,entity?:string}|list<string>,moduleforexternal?:int<0,1>,websitetemplates?:int<0,1>,contactelement?:int<0,1>}
+	 */
+	public $module_parts;
 }
